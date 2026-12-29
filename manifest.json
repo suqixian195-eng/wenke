@@ -1,0 +1,19 @@
+{
+  "name": "北艺汉语言2414 · 学习与自测平台",
+  "short_name": "北艺汉语言2414",
+  "description": "北艺汉语言2414班级文科复习网站，整合古代汉语、现代汉语、马克思主义基本原理背诵导图与自测题库。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f3ee",
+  "theme_color": "#b91c1c",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
