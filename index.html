@@ -3,47 +3,65 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>文科复习中心 · 古代汉语 / 现代汉语 / 马原</title>
-  <meta name="description" content="古代汉语、现代汉语、马克思主义基本原理三科整合背诵思维导图与在线自测题库总入口。">
+  <title>北艺汉语言2414 · 文科复习与自测平台</title>
+  <meta name="description" content="北艺汉语言2414学习共享网站，整合古代汉语、现代汉语、马克思主义基本原理三科红蓝分级背诵思维导图、模拟考场与独立错题本。">
+  <meta name="theme-color" content="#b91c1c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="北艺汉语言2414 · 文科复习与自测平台">
+  <meta property="og:description" content="整合古代汉语、现代汉语、马克思主义基本原理三科思维导图与 302 道在线自测题，开箱即用。">
+  <meta property="og:url" content="https://suqixian195-eng.github.io/wenke/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="北艺汉语言2414 · 文科复习与自测平台">
+  <meta name="twitter:description" content="整合古代汉语、现代汉语、马克思主义基本原理三科背诵导图与自测题库。">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="apple-touch-icon" href="./favicon.svg">
+  <link rel="manifest" href="./manifest.json">
   <style>
     :root {
       --bg: #f6f3ee;
       --surface: #ffffff;
       --surface-soft: #faf8f5;
       --text: #1f242d;
-      --muted: #616977;
-      --border: #e6dfd5;
-      --accent-guhan: #b91c1c;
-      --accent-guhan-bg: #fef2f2;
-      --accent-xiandai: #1d4ed8;
-      --accent-xiandai-bg: #eff6ff;
-      --accent-mayuan: #991b1b;
-      --accent-mayuan-bg: #fff1f2;
+      --muted: #5d6675;
+      --border: #e5ddd2;
+      --primary: #b91c1c;
+      --primary-hover: #991b1b;
+      --primary-soft: #fef2f2;
+      --guhan: #b91c1c;
+      --guhan-soft: #fef2f2;
+      --xiandai: #1d4ed8;
+      --xiandai-soft: #eff6ff;
+      --mayuan: #9f1239;
+      --mayuan-soft: #fff1f2;
+      --nav-bg: rgba(255, 255, 255, 0.88);
       --shadow: 0 10px 30px rgba(31, 36, 45, 0.06);
-      --shadow-hover: 0 16px 38px rgba(31, 36, 45, 0.11);
+      --shadow-hover: 0 18px 40px rgba(31, 36, 45, 0.11);
       --radius: 18px;
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #12151a;
-        --surface: #1b2028;
-        --surface-soft: #222833;
-        --text: #eef1f5;
-        --muted: #a1abbb;
-        --border: #2c3442;
-        --accent-guhan: #f87171;
-        --accent-guhan-bg: rgba(248, 113, 113, 0.14);
-        --accent-xiandai: #60a5fa;
-        --accent-xiandai-bg: rgba(96, 165, 250, 0.14);
-        --accent-mayuan: #fb7185;
-        --accent-mayuan-bg: rgba(251, 113, 133, 0.14);
-        --shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
-        --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.46);
-      }
+    html[data-theme="dark"] {
+      --bg: #11151b;
+      --surface: #191f28;
+      --surface-soft: #212834;
+      --text: #eef2f6;
+      --muted: #9aa5b5;
+      --border: #2a3342;
+      --primary: #ef4444;
+      --primary-hover: #f87171;
+      --primary-soft: rgba(239, 68, 68, 0.14);
+      --guhan: #f87171;
+      --guhan-soft: rgba(248, 113, 113, 0.14);
+      --xiandai: #60a5fa;
+      --xiandai-soft: rgba(96, 165, 250, 0.14);
+      --mayuan: #fb7185;
+      --mayuan-soft: rgba(251, 113, 133, 0.14);
+      --nav-bg: rgba(25, 31, 40, 0.88);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+      --shadow-hover: 0 18px 44px rgba(0, 0, 0, 0.48);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
@@ -53,87 +71,246 @@
       display: flex;
       flex-direction: column;
       line-height: 1.6;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .container {
       width: 100%;
-      max-width: 1040px;
+      max-width: 1100px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    header {
-      padding: 56px 0 36px;
+    /* Sticky Website Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 9px;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--surface-soft);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .icon-btn:hover { border-color: var(--primary); }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 42px;
       text-align: center;
     }
 
-    .eyebrow {
+    .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       font-size: 13px;
-      font-weight: 600;
-      color: var(--accent-guhan);
-      background: var(--accent-guhan-bg);
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
       border: 1px solid var(--border);
       padding: 5px 14px;
       border-radius: 999px;
       margin-bottom: 18px;
     }
 
-    h1 {
-      font-size: clamp(28px, 4.5vw, 42px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 14px;
     }
 
-    .subtitle {
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero-desc {
       font-size: clamp(15px, 2vw, 17px);
       color: var(--muted);
-      max-width: 620px;
-      margin: 0 auto 24px;
+      max-width: 650px;
+      margin: 0 auto 28px;
     }
 
-    .share-bar {
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .btn {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
+      gap: 7px;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 11px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(185, 28, 28, 0.24);
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .stat-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 8px 6px 16px;
+      border-radius: 14px;
+      padding: 16px 14px;
       box-shadow: var(--shadow);
+    }
+
+    .stat-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .stat-label {
       font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Section */
+    section {
+      padding: 28px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .section-head p {
+      font-size: 14px;
       color: var(--muted);
     }
 
-    .share-btn {
-      border: none;
-      background: var(--accent-guhan);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: opacity 0.15s ease;
-    }
-
-    .share-btn:hover { opacity: 0.9; }
-
-    main {
-      flex: 1;
-      padding: 12px 0 56px;
-    }
-
-    .grid {
+    /* Course Grid */
+    .course-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 22px;
     }
 
-    .card {
+    .course-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -143,59 +320,59 @@
       flex-direction: column;
       text-decoration: none;
       color: inherit;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
       position: relative;
       overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
 
-    .card::before {
+    .course-card::before {
       content: "";
       position: absolute;
       inset: 0 0 auto 0;
       height: 4px;
-      background: var(--card-accent, var(--accent-guhan));
+      background: var(--accent, var(--primary));
     }
 
-    .card:hover {
+    .course-card:hover {
       transform: translateY(-4px);
       box-shadow: var(--shadow-hover);
-      border-color: var(--card-accent, var(--accent-guhan));
+      border-color: var(--accent, var(--primary));
     }
 
-    .card.guhan { --card-accent: var(--accent-guhan); --card-accent-bg: var(--accent-guhan-bg); }
-    .card.xiandai { --card-accent: var(--accent-xiandai); --card-accent-bg: var(--accent-xiandai-bg); }
-    .card.mayuan { --card-accent: var(--accent-mayuan); --card-accent-bg: var(--accent-mayuan-bg); }
+    .course-card.guhan { --accent: var(--guhan); --accent-soft: var(--guhan-soft); }
+    .course-card.xiandai { --accent: var(--xiandai); --accent-soft: var(--xiandai-soft); }
+    .course-card.mayuan { --accent: var(--mayuan); --accent-soft: var(--mayuan-soft); }
 
-    .card-head {
+    .card-top {
       display: flex;
       align-items: center;
       gap: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .seal {
       width: 52px;
       height: 52px;
       border-radius: 14px;
-      background: var(--card-accent-bg);
-      color: var(--card-accent);
+      background: var(--accent-soft);
+      color: var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 16px;
       font-weight: 800;
       flex-shrink: 0;
-      border: 1px solid rgba(185, 28, 28, 0.12);
+      border: 1px solid var(--border);
     }
 
     .card-title {
       font-size: 20px;
-      font-weight: 700;
+      font-weight: 800;
       line-height: 1.3;
     }
 
-    .card-tag {
-      font-size: 12px;
+    .card-sub {
+      font-size: 12.5px;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -203,15 +380,15 @@
     .card-desc {
       font-size: 14px;
       color: var(--muted);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       flex: 1;
     }
 
     .pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
+      gap: 7px;
+      margin-bottom: 16px;
     }
 
     .pill {
@@ -221,7 +398,34 @@
       border-radius: 8px;
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      color: var(--text);
+    }
+
+    .progress-wrap {
+      margin-bottom: 16px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.35s ease;
     }
 
     .card-footer {
@@ -230,55 +434,83 @@
       justify-content: space-between;
       font-size: 14px;
       font-weight: 700;
-      color: var(--card-accent);
+      color: var(--accent);
       padding-top: 14px;
       border-top: 1px dashed var(--border);
     }
 
-    .arrow {
-      transition: transform 0.18s ease;
-    }
+    .arrow { transition: transform 0.18s ease; }
+    .course-card:hover .arrow { transform: translateX(4px); }
 
-    .card:hover .arrow {
-      transform: translateX(4px);
-    }
-
-    .features {
-      margin-top: 32px;
+    /* Live Progress Panel */
+    .panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px 24px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
+      padding: 24px;
       box-shadow: var(--shadow);
     }
 
-    .feat {
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .ov-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .ov-item .ov-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .ov-item .ov-lbl {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Guide & FAQ */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .guide-card h3 {
+      font-size: 15.5px;
+      margin-bottom: 6px;
       display: flex;
-      align-items: flex-start;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .guide-card p {
       font-size: 13.5px;
-    }
-
-    .feat-icon {
-      font-size: 18px;
-      line-height: 1.3;
-    }
-
-    .feat strong {
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .feat span {
       color: var(--muted);
     }
 
+    /* Footer */
     footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 0;
       text-align: center;
-      padding: 22px 16px 34px;
       font-size: 13px;
       color: var(--muted);
     }
@@ -290,148 +522,287 @@
       transform: translateX(-50%) translateY(16px);
       background: #1f242d;
       color: #fff;
-      padding: 9px 18px;
+      padding: 10px 20px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 13.5px;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 99;
     }
 
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .hero { padding: 40px 0 28px; }
+    }
   </style>
 </head>
 <body>
-  <header class="container">
-    <div class="eyebrow">📖 文科复习总入口 · 三科合一</div>
-    <h1>文科背诵导图与自测题库</h1>
-    <p class="subtitle">整合《古代汉语》《现代汉语》《马克思主义基本原理》三科红蓝分级脑图、挖空背诵、模拟考场与错题本，点开即可使用。</p>
-    <div class="share-bar">
-      <span id="site-url-label">点击复制总入口链接分享给同学</span>
-      <button type="button" class="share-btn" id="btn-copy-url">🔗 复制网址</button>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="./">
+        <img class="brand-logo" src="./favicon.svg" alt="北艺汉语言2414">
+        <span>北艺汉语言2414</span>
+      </a>
+      <nav class="nav-links" aria-label="站内导航">
+        <a href="#courses">课程导航</a>
+        <a href="#progress">学习进度</a>
+        <a href="#guide">使用指南</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="btn-share-nav" title="复制网站链接">🔗</button>
+        <button type="button" class="icon-btn" id="btn-theme" title="切换浅色/深色模式">🌙</button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <div class="grid">
-      <a class="card guhan" href="./guhan/">
-        <div class="card-head">
-          <div class="seal" aria-hidden="true">古汉</div>
-          <div>
-            <div class="card-title">古代汉语</div>
-            <div class="card-tag">58页讲义红蓝分级整合</div>
-          </div>
+    <section class="hero">
+      <div class="hero-badge">🎓 班级专属复习网站 · 永久免费访问</div>
+      <h1>欢迎来到 <span>北艺汉语言2414</span></h1>
+      <p class="hero-desc">整合《古代汉语》《现代汉语》《马克思主义基本原理》三科红蓝分级背诵思维导图、关键词挖空自测、模拟考场与独立错题本，电脑与手机打开即用。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#courses">📚 选择科目开始复习</a>
+        <button type="button" class="btn btn-secondary" id="btn-copy-url">🔗 复制网址分享给同学</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-num">3 门</div>
+          <div class="stat-label">核心文科课程</div>
         </div>
-        <p class="card-desc">涵盖文字、词汇、音韵、语法、修辞、诗律、古注与翻译等核心考点，支持逐题精刷、整页卷面与模拟考场。</p>
-        <div class="pills">
-          <span class="pill">15单元聚焦</span>
-          <span class="pill">9章全量脑图</span>
-          <span class="pill">9大题型 · 188题</span>
+        <div class="stat-box">
+          <div class="stat-num">28 个</div>
+          <div class="stat-label">聚焦背诵单元</div>
         </div>
-        <div class="card-footer">
-          <span>进入古代汉语</span>
-          <span class="arrow">→</span>
-        </div>
-      </a>
-
-      <a class="card xiandai" href="./xiandai/">
-        <div class="card-head">
-          <div class="seal" aria-hidden="true">现汉</div>
-          <div>
-            <div class="card-title">现代汉语</div>
-            <div class="card-tag">复习提纲红蓝分级整合</div>
-          </div>
-        </div>
-        <p class="card-desc">覆盖绪论与语音、文字、词汇、语法、修辞五章体系，支持客观题自动判分与简答/材料分析采分点自评。</p>
-        <div class="pills">
-          <span class="pill">6单元聚焦</span>
-          <span class="pill">6章全量脑图</span>
-          <span class="pill">5大题型 · 57题</span>
-        </div>
-        <div class="card-footer">
-          <span>进入现代汉语</span>
-          <span class="arrow">→</span>
-        </div>
-      </a>
-
-      <a class="card mayuan" href="./mayuan/">
-        <div class="card-head">
-          <div class="seal" aria-hidden="true">马原</div>
-          <div>
-            <div class="card-title">马克思主义基本原理</div>
-            <div class="card-tag">复习提纲红蓝分级整合</div>
-          </div>
-        </div>
-        <p class="card-desc">整理导论及第一、二、三、四、六、七章核心原理与高频辨析，支持关键词挖空、整条遮盖与限时模拟。</p>
-        <div class="pills">
-          <span class="pill">7单元聚焦</span>
-          <span class="pill">7章全量脑图</span>
-          <span class="pill">5大题型 · 57题</span>
-        </div>
-        <div class="card-footer">
-          <span>进入马克思主义原理</span>
-          <span class="arrow">→</span>
-        </div>
-      </a>
-    </div>
-
-    <section class="features" aria-label="站点功能特点">
-      <div class="feat">
-        <span class="feat-icon">🗺️</span>
-        <div>
-          <strong>双视图思维导图</strong>
-          <span>聚焦单元 + 全量细目 + 脑图树，一键关键词挖空背诵</span>
+        <div class="stat-box">
+          <div class="stat-num">302 道</div>
+          <div class="stat-label">在线自测真题</div>
         </div>
       </div>
-      <div class="feat">
-        <span class="feat-icon">⏱️</span>
+    </section>
+
+    <section id="courses">
+      <div class="section-head">
         <div>
-          <strong>全真模拟考场</strong>
-          <span>支持综合仿真、红蓝重点冲刺、精华小测与客观题摸底</span>
+          <h2>📚 核心课程导航</h2>
+          <p>点击任意课程卡片进入对应的思维导图与题库系统</p>
         </div>
       </div>
-      <div class="feat">
-        <span class="feat-icon">📌</span>
+      <div class="course-grid">
+        <a class="course-card guhan" href="./guhan/">
+          <div class="card-top">
+            <div class="seal" aria-hidden="true">古汉</div>
+            <div>
+              <div class="card-title">古代汉语</div>
+              <div class="card-sub">58页讲义红蓝分级整合</div>
+            </div>
+          </div>
+          <p class="card-desc">涵盖文字、词汇、音韵、语法、修辞、诗律、古注与翻译等核心考点，支持逐题精刷、整页卷面与模拟考场。</p>
+          <div class="pills">
+            <span class="pill">15单元聚焦</span>
+            <span class="pill">9章全量脑图</span>
+            <span class="pill">9大题型 · 188题</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span id="prog-guhan-text">已刷 0 / 188 题</span>
+              <span id="prog-guhan-pct">0%</span>
+            </div>
+            <div class="progress-track"><div class="progress-bar" id="prog-guhan-bar"></div></div>
+          </div>
+          <div class="card-footer">
+            <span>进入古代汉语</span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="course-card xiandai" href="./xiandai/">
+          <div class="card-top">
+            <div class="seal" aria-hidden="true">现汉</div>
+            <div>
+              <div class="card-title">现代汉语</div>
+              <div class="card-sub">复习提纲红蓝分级整合</div>
+            </div>
+          </div>
+          <p class="card-desc">覆盖绪论与语音、文字、词汇、语法、修辞五章体系，支持客观题自动判分与简答/材料分析采分点自评。</p>
+          <div class="pills">
+            <span class="pill">6单元聚焦</span>
+            <span class="pill">6章全量脑图</span>
+            <span class="pill">5大题型 · 57题</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span id="prog-xiandai-text">已刷 0 / 57 题</span>
+              <span id="prog-xiandai-pct">0%</span>
+            </div>
+            <div class="progress-track"><div class="progress-bar" id="prog-xiandai-bar"></div></div>
+          </div>
+          <div class="card-footer">
+            <span>进入现代汉语</span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="course-card mayuan" href="./mayuan/">
+          <div class="card-top">
+            <div class="seal" aria-hidden="true">马原</div>
+            <div>
+              <div class="card-title">马克思主义基本原理</div>
+              <div class="card-sub">复习提纲红蓝分级整合</div>
+            </div>
+          </div>
+          <p class="card-desc">整理导论及第一、二、三、四、六、七章核心原理与高频辨析，支持关键词挖空、整条遮盖与限时模拟。</p>
+          <div class="pills">
+            <span class="pill">7单元聚焦</span>
+            <span class="pill">7章全量脑图</span>
+            <span class="pill">5大题型 · 57题</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span id="prog-mayuan-text">已刷 0 / 57 题</span>
+              <span id="prog-mayuan-pct">0%</span>
+            </div>
+            <div class="progress-track"><div class="progress-bar" id="prog-mayuan-bar"></div></div>
+          </div>
+          <div class="card-footer">
+            <span>进入马克思主义原理</span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="progress">
+      <div class="panel">
+        <div class="section-head">
+          <div>
+            <h2>📊 我的本地学习进度</h2>
+            <p>自动读取当前浏览器的三科练习记录，无需登录，数据仅保存在你的设备上</p>
+          </div>
+        </div>
+        <div class="overview-grid">
+          <div class="ov-item">
+            <div class="ov-val" id="ov-done">0 / 302</div>
+            <div class="ov-lbl">累计已刷题目</div>
+          </div>
+          <div class="ov-item">
+            <div class="ov-val" id="ov-mem">0</div>
+            <div class="ov-lbl">已打卡背诵知识点</div>
+          </div>
+          <div class="ov-item">
+            <div class="ov-val" id="ov-star">0</div>
+            <div class="ov-lbl">已收藏重点题目</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide">
+      <div class="section-head">
         <div>
-          <strong>独立错题本</strong>
-          <span>三科记录各自独立保存在当前浏览器，支持 JSON 备份</span>
+          <h2>💡 使用指南</h2>
+          <p>快速上手与手机桌面添加方法</p>
+        </div>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>📱 添加到手机桌面</h3>
+          <p><strong>iPhone (Safari)：</strong>点击底部「分享」按钮 → 选择「添加到主屏幕」。<br><strong>安卓浏览器：</strong>点击右上角菜单 → 选择「添加到桌面 / 安装应用」，即可像 App 一样打开。</p>
+        </div>
+        <div class="guide-card">
+          <h3>🗺️ 双视图背诵法</h3>
+          <p>先用「聚焦单元 + 关键词挖空」过红色必背核心，考前再用「模拟考场」限时实战，错题会自动归集到各科独立错题本。</p>
+        </div>
+        <div class="guide-card">
+          <h3>💾 进度备份与切换</h3>
+          <p>进入任意科目顶部均可点击「← 北艺汉语言2414」返回本页，或在「进度与错题本」中导出 JSON 备份，换设备也能恢复。</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    三科学习记录仅保存在当前浏览器 · 可随时通过顶部导航栏在三科与总入口之间快速切换
+    <div class="container">
+      © 2026 <strong>北艺汉语言2414</strong> · 文科复习与自测共享平台
+    </div>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
-      const btn = document.getElementById('btn-copy-url');
-      const label = document.getElementById('site-url-label');
+      const SITE_URL = 'https://suqixian195-eng.github.io/wenke/';
       const toast = document.getElementById('toast');
-      const url = location.href.split('#')[0].split('?')[0];
-      if (label && location.protocol.startsWith('http')) {
-        label.textContent = url;
-      }
+      const themeBtn = document.getElementById('btn-theme');
+
       function showToast(msg) {
         toast.textContent = msg;
         toast.classList.add('show');
         clearTimeout(window.__t);
         window.__t = setTimeout(() => toast.classList.remove('show'), 2200);
       }
-      btn.addEventListener('click', async () => {
+
+      // Theme persistence
+      const savedTheme = localStorage.getItem('beiyi2414_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      function applyTheme(mode) {
+        document.documentElement.setAttribute('data-theme', mode);
+        themeBtn.textContent = mode === 'dark' ? '☀️' : '🌙';
+      }
+      applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+      themeBtn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('beiyi2414_theme', next);
+        applyTheme(next);
+      });
+
+      // Copy URL buttons
+      async function copyUrl() {
+        const url = location.protocol.startsWith('http') ? location.href.split('#')[0].split('?')[0] : SITE_URL;
         try {
           await navigator.clipboard.writeText(url);
-          showToast('已复制总入口网址，可直接发给同学');
+          showToast('已复制「北艺汉语言2414」网址，可发给同学');
         } catch (_) {
           window.prompt('请复制以下网址分享给同学：', url);
         }
+      }
+      document.getElementById('btn-copy-url').addEventListener('click', copyUrl);
+      document.getElementById('btn-share-nav').addEventListener('click', copyUrl);
+
+      // Read live localStorage progress for all 3 subjects
+      const subjects = [
+        { id: 'guhan',   key: 'ancient_chinese_study_v1', total: 188 },
+        { id: 'xiandai', key: 'xiandai_study_v1',         total: 57  },
+        { id: 'mayuan',  key: 'mayuan_study_v1',          total: 57  }
+      ];
+      let totalDone = 0, totalMem = 0, totalStar = 0;
+      subjects.forEach(s => {
+        let done = 0, mem = 0, star = 0;
+        try {
+          const data = JSON.parse(localStorage.getItem(s.key) || '{}');
+          done = Object.keys(data.results || {}).length;
+          mem  = Object.keys(data.memorized || {}).length;
+          star = Object.keys(data.starred || {}).length;
+        } catch (_) {}
+        totalDone += Math.min(done, s.total);
+        totalMem += mem;
+        totalStar += star;
+        const pct = Math.min(100, Math.round((done / s.total) * 100));
+        const txtEl = document.getElementById('prog-' + s.id + '-text');
+        const pctEl = document.getElementById('prog-' + s.id + '-pct');
+        const barEl = document.getElementById('prog-' + s.id + '-bar');
+        if (txtEl) txtEl.textContent = '已刷 ' + done + ' / ' + s.total + ' 题';
+        if (pctEl) pctEl.textContent = pct + '%';
+        if (barEl) barEl.style.width = pct + '%';
       });
+      document.getElementById('ov-done').textContent = totalDone + ' / 302';
+      document.getElementById('ov-mem').textContent = String(totalMem);
+      document.getElementById('ov-star').textContent = String(totalStar);
     })();
   </script>
 </body>
