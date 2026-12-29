@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文科复习中心 · 古代汉语 / 现代汉语 / 马原</title>
+  <meta name="description" content="古代汉语、现代汉语、马克思主义基本原理三科整合背诵思维导图与在线自测题库总入口。">
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #ffffff;
+      --surface-soft: #faf8f5;
+      --text: #1f242d;
+      --muted: #616977;
+      --border: #e6dfd5;
+      --accent-guhan: #b91c1c;
+      --accent-guhan-bg: #fef2f2;
+      --accent-xiandai: #1d4ed8;
+      --accent-xiandai-bg: #eff6ff;
+      --accent-mayuan: #991b1b;
+      --accent-mayuan-bg: #fff1f2;
+      --shadow: 0 10px 30px rgba(31, 36, 45, 0.06);
+      --shadow-hover: 0 16px 38px rgba(31, 36, 45, 0.11);
+      --radius: 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #12151a;
+        --surface: #1b2028;
+        --surface-soft: #222833;
+        --text: #eef1f5;
+        --muted: #a1abbb;
+        --border: #2c3442;
+        --accent-guhan: #f87171;
+        --accent-guhan-bg: rgba(248, 113, 113, 0.14);
+        --accent-xiandai: #60a5fa;
+        --accent-xiandai-bg: rgba(96, 165, 250, 0.14);
+        --accent-mayuan: #fb7185;
+        --accent-mayuan-bg: rgba(251, 113, 133, 0.14);
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+        --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.46);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      padding: 56px 0 36px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-guhan);
+      background: var(--accent-guhan-bg);
+      border: 1px solid var(--border);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4.5vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: clamp(15px, 2vw, 17px);
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 24px;
+    }
+
+    .share-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 8px 6px 16px;
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .share-btn {
+      border: none;
+      background: var(--accent-guhan);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .share-btn:hover { opacity: 0.9; }
+
+    main {
+      flex: 1;
+      padding: 12px 0 56px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: var(--card-accent, var(--accent-guhan));
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--card-accent, var(--accent-guhan));
+    }
+
+    .card.guhan { --card-accent: var(--accent-guhan); --card-accent-bg: var(--accent-guhan-bg); }
+    .card.xiandai { --card-accent: var(--accent-xiandai); --card-accent-bg: var(--accent-xiandai-bg); }
+    .card.mayuan { --card-accent: var(--accent-mayuan); --card-accent-bg: var(--accent-mayuan-bg); }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .seal {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--card-accent-bg);
+      color: var(--card-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      flex-shrink: 0;
+      border: 1px solid rgba(185, 28, 28, 0.12);
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .card-tag {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--card-accent);
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .arrow {
+      transition: transform 0.18s ease;
+    }
+
+    .card:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    .features {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .feat {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .feat-icon {
+      font-size: 18px;
+      line-height: 1.3;
+    }
+
+    .feat strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .feat span {
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px 16px 34px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: #1f242d;
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <div class="eyebrow">📖 文科复习总入口 · 三科合一</div>
+    <h1>文科背诵导图与自测题库</h1>
+    <p class="subtitle">整合《古代汉语》《现代汉语》《马克思主义基本原理》三科红蓝分级脑图、挖空背诵、模拟考场与错题本，点开即可使用。</p>
+    <div class="share-bar">
+      <span id="site-url-label">点击复制总入口链接分享给同学</span>
+      <button type="button" class="share-btn" id="btn-copy-url">🔗 复制网址</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <a class="card guhan" href="./guhan/">
+        <div class="card-head">
+          <div class="seal" aria-hidden="true">古汉</div>
+          <div>
+            <div class="card-title">古代汉语</div>
+            <div class="card-tag">58页讲义红蓝分级整合</div>
+          </div>
+        </div>
+        <p class="card-desc">涵盖文字、词汇、音韵、语法、修辞、诗律、古注与翻译等核心考点，支持逐题精刷、整页卷面与模拟考场。</p>
+        <div class="pills">
+          <span class="pill">15单元聚焦</span>
+          <span class="pill">9章全量脑图</span>
+          <span class="pill">9大题型 · 188题</span>
+        </div>
+        <div class="card-footer">
+          <span>进入古代汉语</span>
+          <span class="arrow">→</span>
+        </div>
+      </a>
+
+      <a class="card xiandai" href="./xiandai/">
+        <div class="card-head">
+          <div class="seal" aria-hidden="true">现汉</div>
+          <div>
+            <div class="card-title">现代汉语</div>
+            <div class="card-tag">复习提纲红蓝分级整合</div>
+          </div>
+        </div>
+        <p class="card-desc">覆盖绪论与语音、文字、词汇、语法、修辞五章体系，支持客观题自动判分与简答/材料分析采分点自评。</p>
+        <div class="pills">
+          <span class="pill">6单元聚焦</span>
+          <span class="pill">6章全量脑图</span>
+          <span class="pill">5大题型 · 57题</span>
+        </div>
+        <div class="card-footer">
+          <span>进入现代汉语</span>
+          <span class="arrow">→</span>
+        </div>
+      </a>
+
+      <a class="card mayuan" href="./mayuan/">
+        <div class="card-head">
+          <div class="seal" aria-hidden="true">马原</div>
+          <div>
+            <div class="card-title">马克思主义基本原理</div>
+            <div class="card-tag">复习提纲红蓝分级整合</div>
+          </div>
+        </div>
+        <p class="card-desc">整理导论及第一、二、三、四、六、七章核心原理与高频辨析，支持关键词挖空、整条遮盖与限时模拟。</p>
+        <div class="pills">
+          <span class="pill">7单元聚焦</span>
+          <span class="pill">7章全量脑图</span>
+          <span class="pill">5大题型 · 57题</span>
+        </div>
+        <div class="card-footer">
+          <span>进入马克思主义原理</span>
+          <span class="arrow">→</span>
+        </div>
+      </a>
+    </div>
+
+    <section class="features" aria-label="站点功能特点">
+      <div class="feat">
+        <span class="feat-icon">🗺️</span>
+        <div>
+          <strong>双视图思维导图</strong>
+          <span>聚焦单元 + 全量细目 + 脑图树，一键关键词挖空背诵</span>
+        </div>
+      </div>
+      <div class="feat">
+        <span class="feat-icon">⏱️</span>
+        <div>
+          <strong>全真模拟考场</strong>
+          <span>支持综合仿真、红蓝重点冲刺、精华小测与客观题摸底</span>
+        </div>
+      </div>
+      <div class="feat">
+        <span class="feat-icon">📌</span>
+        <div>
+          <strong>独立错题本</strong>
+          <span>三科记录各自独立保存在当前浏览器，支持 JSON 备份</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    三科学习记录仅保存在当前浏览器 · 可随时通过顶部导航栏在三科与总入口之间快速切换
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('btn-copy-url');
+      const label = document.getElementById('site-url-label');
+      const toast = document.getElementById('toast');
+      const url = location.href.split('#')[0].split('?')[0];
+      if (label && location.protocol.startsWith('http')) {
+        label.textContent = url;
+      }
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(window.__t);
+        window.__t = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast('已复制总入口网址，可直接发给同学');
+        } catch (_) {
+          window.prompt('请复制以下网址分享给同学：', url);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
