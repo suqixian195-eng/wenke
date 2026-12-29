@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>普通话语音图表与五度标记法 · 现代汉语 · 北艺汉语言2414</title>
+  <meta name="description" content="《现代汉语》增订第七版语音图表大全：国际音标、辅音总表、单元音总表、舌面元音舌位唇形图、韵母表、零声母表与赵元任五度标记法。">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta name="theme-color" content="#b91c1c">
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #ffffff;
+      --surface-soft: #faf8f5;
+      --text: #1f242d;
+      --muted: #5d6675;
+      --border: #e5ddd2;
+      --primary: #b91c1c;
+      --primary-soft: #fef2f2;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --shadow: 0 8px 24px rgba(31, 36, 45, 0.06);
+      --radius: 16px;
+    }
+    html[data-theme="dark"] {
+      --bg: #11151b;
+      --surface: #191f28;
+      --surface-soft: #212834;
+      --text: #eef2f6;
+      --muted: #9aa5b5;
+      --border: #2a3342;
+      --primary: #f87171;
+      --primary-soft: rgba(248, 113, 113, 0.14);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.14);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .portal-bar {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 7px 14px;
+      background: var(--surface);
+      border-bottom: 2px solid var(--primary);
+      font-size: 14px;
+    }
+    .portal-bar a {
+      padding: 5px 10px;
+      border-radius: 7px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .portal-bar a.active {
+      color: #fff;
+      background: var(--primary);
+    }
+    .portal-bar .spacer { flex: 1; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .hero h1 { font-size: clamp(22px, 3.6vw, 30px); margin-bottom: 8px; }
+    .hero p { color: var(--muted); font-size: 14.5px; margin-bottom: 14px; }
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .toc a {
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .toc a:hover { border-color: var(--blue); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    .card h2 {
+      font-size: 19px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card .note {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 640px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+    }
+    .ipa {
+      font-family: "Charis SIL", "Doulos SIL", "Lucida Sans Unicode", "Segoe UI", sans-serif;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 14px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+      margin-left: 2px;
+    }
+    .tag-blue {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+    .svg-box {
+      display: flex;
+      justify-content: center;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 10px;
+      overflow-x: auto;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .info-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+    }
+    .info-box h3 { font-size: 14.5px; margin-bottom: 6px; color: var(--primary); }
+    .info-box ul { padding-left: 18px; color: var(--muted); }
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding-top: 10px;
+    }
+    @media (max-width: 640px) {
+      .card { padding: 16px 14px; }
+      th, td { padding: 6px 7px; font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="portal-bar">
+    <a href="../">← 北艺汉语言2414</a>
+    <a href="../guhan/">古代汉语</a>
+    <a href="./">现代汉语</a>
+    <a href="../mayuan/">马原</a>
+    <span class="spacer"></span>
+    <a href="./charts.html" class="active">📊 语音图表</a>
+    <a href="./practice.html">📚 七版题库与三套卷</a>
+    <button class="theme-btn" id="btn-theme" title="切换主题">🌙</button>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <h1>📊 普通话语音图表与五度标记法</h1>
+      <p>依据黄伯荣、廖序东《现代汉语》（增订第七版）与《汉语拼音方案》整理，覆盖语音考核全部核心图表与矢量示意图，考前速查必备。</p>
+      <div class="toc">
+        <a href="#ipa">国际音标对照表</a>
+        <a href="#consonants">普通话辅音总表（22个）</a>
+        <a href="#vowels">普通话单元音总表（10个）</a>
+        <a href="#trapezoid">舌面元音舌位唇形图</a>
+        <a href="#finals">普通话韵母表（39个）</a>
+        <a href="#zero">零声母拼写表</a>
+        <a href="#tone5">赵元任五度标记法</a>
+      </div>
+    </section>
+
+    <!-- 1. 国际音标图表 -->
+    <section class="card" id="ipa">
+      <h2>1. 国际音标（IPA）普通话常用对照表</h2>
+      <p class="note">掌握拼音字母与国际音标的对应关系是音素分析、发音部位/方法判断与考研/期末填空的高频考点。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th colspan="6">声母与辅音音素 IPA 对照</th></tr>
+            <tr><th>拼音</th><th>IPA</th><th>拼音</th><th>IPA</th><th>拼音</th><th>IPA</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>b</td><td class="ipa">[p]</td><td>p</td><td class="ipa">[pʰ]</td><td>m</td><td class="ipa">[m]</td></tr>
+            <tr><td>f</td><td class="ipa">[f]</td><td>d</td><td class="ipa">[t]</td><td>t</td><td class="ipa">[tʰ]</td></tr>
+            <tr><td>n</td><td class="ipa">[n]</td><td>l</td><td class="ipa">[l]</td><td>g</td><td class="ipa">[k]</td></tr>
+            <tr><td>k</td><td class="ipa">[kʰ]</td><td>h</td><td class="ipa">[x]</td><td>j</td><td class="ipa">[tɕ]</td></tr>
+            <tr><td>q</td><td class="ipa">[tɕʰ]</td><td>x</td><td class="ipa">[ɕ]</td><td>zh</td><td class="ipa">[ʈʂ]</td></tr>
+            <tr><td>ch</td><td class="ipa">[ʈʂʰ]</td><td>sh</td><td class="ipa">[ʂ]</td><td>r</td><td class="ipa">[ʐ]</td></tr>
+            <tr><td>z</td><td class="ipa">[ts]</td><td>c</td><td class="ipa">[tsʰ]</td><td>s</td><td class="ipa">[s]</td></tr>
+            <tr><td>ng（韵尾）</td><td class="ipa">[ŋ]</td><td>y（隔音/半元音）</td><td class="ipa">[j / ɥ]</td><td>w（隔音/半元音）</td><td class="ipa">[w]</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap" style="margin-top:12px;">
+        <table>
+          <thead>
+            <tr><th colspan="8">主要元音与特殊韵母 IPA 对照</th></tr>
+            <tr><th>拼音</th><th>IPA</th><th>说明</th><th>例字</th><th>拼音</th><th>IPA</th><th>说明</th><th>例字</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>a</td><td class="ipa">[A]</td><td>央低不圆唇</td><td>八</td><td>a(ia/ua)</td><td class="ipa">[a]</td><td>前低不圆唇</td><td>安/边</td></tr>
+            <tr><td>o</td><td class="ipa">[o]</td><td>后半高圆唇</td><td>波</td><td>e</td><td class="ipa">[ɤ]</td><td>后半高不圆唇</td><td>歌</td></tr>
+            <tr><td>ê</td><td class="ipa">[ɛ]</td><td>前半低不圆唇</td><td>欸/夜(ie)</td><td>i</td><td class="ipa">[i]</td><td>前高不圆唇</td><td>衣</td></tr>
+            <tr><td>u</td><td class="ipa">[u]</td><td>后高圆唇</td><td>乌</td><td>ü</td><td class="ipa">[y]</td><td>前高圆唇</td><td>鱼</td></tr>
+            <tr><td>-i(前)</td><td class="ipa">[ɿ]</td><td>舌尖前高不圆唇</td><td>资/雌/思</td><td>-i(后)</td><td class="ipa">[ʅ]</td><td>舌尖后高不圆唇</td><td>知/嗤/诗/日</td></tr>
+            <tr><td>er</td><td class="ipa">[ɚ]</td><td>卷舌央中不圆唇</td><td>儿/耳/二</td><td>en/eng</td><td class="ipa">[ən]/[əŋ]</td><td>央中元音[ə]+鼻尾</td><td>恩/eng</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. 普通话辅音总表 -->
+    <section class="card" id="consonants">
+      <h2>2. 普通话辅音总表（共 22 个，其中 21 个作声母）</h2>
+      <p class="note">普通话共有 <strong>22 个辅音</strong>：21 个可作声母，唯有 <span class="ipa">ng [ŋ]</span> 只能作韵尾不能作声母；<span class="ipa">n [n]</span> 既可作声母也可作韵尾。浊辅音仅有 <strong>m、n、l、r、ng</strong>（5 个）。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th rowspan="2">发音方法</th>
+              <th colspan="7">发音部位</th>
+            </tr>
+            <tr>
+              <th>双唇音</th>
+              <th>唇齿音</th>
+              <th>舌尖前音<br>(平舌)</th>
+              <th>舌尖中音</th>
+              <th>舌尖后音<br>(翘舌)</th>
+              <th>舌面前音</th>
+              <th>舌面后音<br>(舌根)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>塞音 · 清 · 不送气</th>
+              <td>b <span class="ipa">[p]</span></td>
+              <td></td>
+              <td></td>
+              <td>d <span class="ipa">[t]</span></td>
+              <td></td>
+              <td></td>
+              <td>g <span class="ipa">[k]</span></td>
+            </tr>
+            <tr>
+              <th>塞音 · 清 · 送气</th>
+              <td>p <span class="ipa">[pʰ]</span></td>
+              <td></td>
+              <td></td>
+              <td>t <span class="ipa">[tʰ]</span></td>
+              <td></td>
+              <td></td>
+              <td>k <span class="ipa">[kʰ]</span></td>
+            </tr>
+            <tr>
+              <th>塞擦音 · 清 · 不送气</th>
+              <td></td>
+              <td></td>
+              <td>z <span class="ipa">[ts]</span></td>
+              <td></td>
+              <td>zh <span class="ipa">[ʈʂ]</span></td>
+              <td>j <span class="ipa">[tɕ]</span></td>
+              <td></td>
+            </tr>
+            <tr>
+              <th>塞擦音 · 清 · 送气</th>
+              <td></td>
+              <td></td>
+              <td>c <span class="ipa">[tsʰ]</span></td>
+              <td></td>
+              <td>ch <span class="ipa">[ʈʂʰ]</span></td>
+              <td>q <span class="ipa">[tɕʰ]</span></td>
+              <td></td>
+            </tr>
+            <tr>
+              <th>擦音 · 清</th>
+              <td></td>
+              <td>f <span class="ipa">[f]</span></td>
+              <td>s <span class="ipa">[s]</span></td>
+              <td></td>
+              <td>sh <span class="ipa">[ʂ]</span></td>
+              <td>x <span class="ipa">[ɕ]</span></td>
+              <td>h <span class="ipa">[x]</span></td>
+            </tr>
+            <tr>
+              <th>擦音 · 浊</th>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>r <span class="ipa">[ʐ]</span></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <th>鼻音 · 浊</th>
+              <td>m <span class="ipa">[m]</span></td>
+              <td></td>
+              <td></td>
+              <td>n <span class="ipa">[n]</span><span class="tag tag-blue">声/尾</span></td>
+              <td></td>
+              <td></td>
+              <td>ng <span class="ipa">[ŋ]</span><span class="tag">仅韵尾</span></td>
+            </tr>
+            <tr>
+              <th>边音 · 浊</th>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>l <span class="ipa">[l]</span></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="two-col">
+        <div class="info-box">
+          <h3>送气与不送气成对（6 对）</h3>
+          <ul>
+            <li>塞音：<strong>b-p、d-t、g-k</strong></li>
+            <li>塞擦音：<strong>z-c、zh-ch、j-q</strong></li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>常考必背口诀</h3>
+          <ul>
+            <li>清擦音 5 个：f、s、sh、x、h</li>
+            <li>浊声母 4 个：m、n、l、r（加 ng 共 5 个浊辅音）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 普通话单元音总表 -->
+    <section class="card" id="vowels">
+      <h2>3. 普通话单元音总表（10 个单元音音素）</h2>
+      <p class="note">由 <strong>7 个舌面元音 + 2 个舌尖元音 + 1 个卷舌元音</strong> 组成。与 22 个辅音合计构成普通话 <strong>32 个音素</strong>。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>类别</th>
+              <th>拼音</th>
+              <th>IPA</th>
+              <th>舌位前后</th>
+              <th>舌位高低</th>
+              <th>唇形圆展</th>
+              <th>例字与出现条件</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td rowspan="7"><strong>舌面元音<br>(7 个)</strong></td><td>a</td><td class="ipa">[A]</td><td>央</td><td>低</td><td>不圆唇</td><td>八 ba、大 da</td></tr>
+            <tr><td>o</td><td class="ipa">[o]</td><td>后</td><td>半高</td><td>圆唇</td><td>波 bo、破 po（常在 b/p/m/f 后）</td></tr>
+            <tr><td>e</td><td class="ipa">[ɤ]</td><td>后</td><td>半高</td><td>不圆唇</td><td>歌 ge、车 che、河 he</td></tr>
+            <tr><td>ê</td><td class="ipa">[ɛ]</td><td>前</td><td>半低</td><td>不圆唇</td><td>欸 ê、也 ye(ie)、约 yue(üe)</td></tr>
+            <tr><td>i</td><td class="ipa">[i]</td><td>前</td><td>高</td><td>不圆唇</td><td>衣 yi、笔 bi</td></tr>
+            <tr><td>u</td><td class="ipa">[u]</td><td>后</td><td>高</td><td>圆唇</td><td>乌 wu、木 mu</td></tr>
+            <tr><td>ü</td><td class="ipa">[y]</td><td>前</td><td>高</td><td>圆唇</td><td>鱼 yu、女 nü、居 ju</td></tr>
+            <tr><td rowspan="2"><strong>舌尖元音<br>(2 个)</strong></td><td>-i（前）</td><td class="ipa">[ɿ]</td><td>舌尖前</td><td>高</td><td>不圆唇</td><td>仅拼 z、c、s（资、雌、思）</td></tr>
+            <tr><td>-i（后）</td><td class="ipa">[ʅ]</td><td>舌尖后</td><td>高</td><td>不圆唇</td><td>仅拼 zh、ch、sh、r（知、嗤、诗、日）</td></tr>
+            <tr><td><strong>卷舌元音<br>(1 个)</strong></td><td>er</td><td class="ipa">[ɚ]</td><td>央（卷舌）</td><td>中</td><td>不圆唇</td><td>儿 er、耳 er、二 er（不与辅音声母相拼）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. 舌面元音舌位唇形图 (SVG) -->
+    <section class="card" id="trapezoid">
+      <h2>4. 舌面元音舌位唇形图</h2>
+      <p class="note">图中横轴表示舌位<strong>前—央—后</strong>，纵轴表示舌位<strong>高—半高—半低—低</strong>；<strong style="color:#b91c1c;">● 实心红点 = 圆唇</strong>，<strong style="color:#1d4ed8;">○ 空心蓝圈 = 不圆唇</strong>。</p>
+      <div class="svg-box">
+        <svg viewBox="0 0 640 360" width="600" height="338" role="img" aria-label="舌面元音舌位唇形图">
+          <!-- Labels top -->
+          <text x="150" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">前</text>
+          <text x="340" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">央</text>
+          <text x="530" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">后</text>
+
+          <!-- Labels left -->
+          <text x="72" y="72" text-anchor="end" font-size="14" font-weight="700" fill="currentColor">高</text>
+          <text x="72" y="148" text-anchor="end" font-size="14" font-weight="700" fill="currentColor">半高</text>
+          <text x="72" y="224" text-anchor="end" font-size="14" font-weight="700" fill="currentColor">半低</text>
+          <text x="72" y="300" text-anchor="end" font-size="14" font-weight="700" fill="currentColor">低</text>
+
+          <!-- Vowel trapezoid -->
+          <polygon points="105,65 550,65 550,295 250,295" fill="none" stroke="currentColor" stroke-width="2.2" opacity="0.75"/>
+          <!-- Horizontal gridlines -->
+          <line x1="153" y1="142" x2="550" y2="142" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5,5" opacity="0.45"/>
+          <line x1="201" y1="219" x2="550" y2="219" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5,5" opacity="0.45"/>
+          <!-- Vertical/slant center line -->
+          <line x1="330" y1="65" x2="400" y2="295" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5,5" opacity="0.45"/>
+
+          <!-- High front: i (unrounded), y (rounded) -->
+          <circle cx="118" cy="65" r="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+          <text x="118" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">i [i]</text>
+
+          <circle cx="156" cy="65" r="8" fill="#b91c1c"/>
+          <text x="156" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">ü [y]</text>
+
+          <!-- High back: u (rounded) -->
+          <circle cx="536" cy="65" r="8" fill="#b91c1c"/>
+          <text x="536" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">u [u]</text>
+
+          <!-- Mid-high back: e [ɤ] (unrounded), o [o] (rounded) -->
+          <circle cx="496" cy="142" r="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+          <text x="480" y="169" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">e [ɤ]</text>
+
+          <circle cx="538" cy="142" r="8" fill="#b91c1c"/>
+          <text x="538" y="169" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">o [o]</text>
+
+          <!-- Mid-central schwa reference [ə] -->
+          <circle cx="370" cy="182" r="6" fill="#ffffff" stroke="#64748b" stroke-width="2.2" stroke-dasharray="2,2"/>
+          <text x="370" y="205" text-anchor="middle" font-size="12" fill="#64748b">ə（央中变体）</text>
+
+          <!-- Mid-low front: ê [ɛ] (unrounded) -->
+          <circle cx="212" cy="219" r="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+          <text x="212" y="246" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">ê [ɛ]</text>
+
+          <!-- Low central: a [A] (unrounded) -->
+          <circle cx="398" cy="295" r="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+          <text x="398" y="322" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">a [A]（央低）</text>
+
+          <!-- Low front variant [a] -->
+          <circle cx="272" cy="295" r="6" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+          <text x="272" y="322" text-anchor="middle" font-size="12" fill="#64748b">[a]（前）</text>
+
+          <!-- Low back variant [ɑ] -->
+          <circle cx="515" cy="295" r="6" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+          <text x="515" y="322" text-anchor="middle" font-size="12" fill="#64748b">[ɑ]（后）</text>
+
+          <!-- Legend -->
+          <circle cx="170" cy="346" r="6" fill="#b91c1c"/>
+          <text x="184" y="350" font-size="13" fill="currentColor">圆唇元音（o / u / ü）</text>
+          <circle cx="360" cy="346" r="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+          <text x="374" y="350" font-size="13" fill="currentColor">不圆唇元音（i / e / ê / a）</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 5. 普通话韵母表 -->
+    <section class="card" id="finals">
+      <h2>5. 普通话韵母表（共 39 个，按结构 × 四呼分类）</h2>
+      <p class="note">韵母四呼判断口诀：<strong>看韵头或韵腹</strong>——无 i/u/ü 为开口呼；i 开头为齐齿呼；u 开头为合口呼；ü 开头为撮口呼。特别注意：<strong>ong 属合口呼，iong 属撮口呼</strong>！</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>结构类型</th>
+              <th>开口呼（15个）</th>
+              <th>齐齿呼（9个）</th>
+              <th>合口呼（10个）</th>
+              <th>撮口呼（5个）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>单元音韵母<br>(10 个)</th>
+              <td>a, o, e, ê, -i(前), -i(后), er</td>
+              <td>i</td>
+              <td>u</td>
+              <td>ü</td>
+            </tr>
+            <tr>
+              <th>复元音韵母<br>(13 个)</th>
+              <td>ai, ei, ao, ou</td>
+              <td>ia, ie, iao, iou(-iu)</td>
+              <td>ua, uo, uai, uei(-ui)</td>
+              <td>üe</td>
+            </tr>
+            <tr>
+              <th>鼻辅音韵母<br>(16 个)</th>
+              <td>an, en, ang, eng</td>
+              <td>ian, in, iang, ing</td>
+              <td>uan, uen(-un), uang, ueng, ong</td>
+              <td>üan, ün, iong</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:10px;margin-bottom:0;">
+        注：<strong>iou、uei、uen</strong> 前面加声母时，省写成 <strong>-iu、-ui、-un</strong>（调号标在后一个元音上，如 liú、guī、lún）。
+      </p>
+    </section>
+
+    <!-- 6. 零声母表 -->
+    <section class="card" id="zero">
+      <h2>6. 零声母音节拼写表（y、w 隔音规则）</h2>
+      <p class="note">没有辅音声母的音节叫<strong>零声母音节</strong>。《汉语拼音方案》规定 i、u、ü 行韵母自成音节时须加或改写 y、w 以免连写混淆。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>原韵母</th><th>拼写规则</th><th>拼写形式</th><th>例字</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>i / in / ing</td><td>前面<strong>加 y</strong>（保留 i）</td><td>yi, yin, ying</td><td>衣、音、英</td></tr>
+            <tr><td>ia / ie / iao / iou / ian / iang / iong</td><td>把 <strong>i 改成 y</strong></td><td>ya, ye, yao, you, yan, yang, yong</td><td>鸭、夜、腰、优、烟、央、拥</td></tr>
+            <tr><td>u</td><td>前面<strong>加 w</strong>（保留 u）</td><td>wu</td><td>乌、五</td></tr>
+            <tr><td>ua / uo / uai / uei / uan / uen / uang / ueng</td><td>把 <strong>u 改成 w</strong></td><td>wa, wo, wai, wei, wan, wen, wang, weng</td><td>蛙、窝、歪、威、弯、温、汪、翁</td></tr>
+            <tr><td>ü / üe / üan / ün</td><td>前面<strong>加 y，去掉 ü 上两点</strong></td><td>yu, yue, yuan, yun</td><td>鱼、月、渊、云</td></tr>
+            <tr><td>开口呼（a/o/e/ai/ei/ao/ou/an/en/ang/eng/er）</td><td>直接书写，不加 y/w；在词中前面有音节时加隔音符号 <strong>'</strong></td><td>a, o, e, ai, ..., er</td><td>啊、鹅、西安(xī'ān)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. 赵元任五度标记法 (SVG) -->
+    <section class="card" id="tone5">
+      <h2>7. 赵元任创立的五度标记法（普通话四声调值）</h2>
+      <p class="note">1930 年由语言学家<strong>赵元任</strong>创立：用一根竖线分作 <strong>1（低）— 2（半低）— 3（中）— 4（半高）— 5（高）</strong> 五度，在竖线左侧画出音高相对走势曲线。</p>
+      <div class="svg-box">
+        <svg viewBox="0 0 680 270" width="640" height="254" role="img" aria-label="赵元任五度标记法示意图">
+          <!-- Helper function rendered as 4 crisp tone charts -->
+          <!-- Tone 1: 阴平 55 -->
+          <g transform="translate(30,24)">
+            <line x1="95" y1="20" x2="95" y2="180" stroke="currentColor" stroke-width="2" opacity="0.7"/>
+            <line x1="25" y1="20" x2="95" y2="20" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+            <line x1="25" y1="60" x2="95" y2="60" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+            <line x1="25" y1="100" x2="95" y2="100" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+            <line x1="25" y1="140" x2="95" y2="140" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+            <line x1="25" y1="180" x2="95" y2="180" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+            <text x="104" y="25" font-size="12" fill="currentColor">5</text>
+            <text x="104" y="65" font-size="12" fill="currentColor">4</text>
+            <text x="104" y="105" font-size="12" fill="currentColor">3</text>
+            <text x="104" y="145" font-size="12" fill="currentColor">2</text>
+            <text x="104" y="185" font-size="12" fill="currentColor">1</text>
+            <line x1="25" y1="20" x2="95" y2="20" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>
+            <text x="60" y="210" text-anchor="middle" font-size="15" font-weight="800" fill="#b91c1c">阴平 55 ˥˥</text>
+            <text x="60" y="232" text-anchor="middle" font-size="12.5" fill="currentColor">高平调（妈 mā）</text>
+          </g>
+
+          <!-- Tone 2: 阳平 35 -->
+          <g transform="translate(190,24)">
+            <line x1="95" y1="20" x2="95" y2="180" stroke="currentColor" stroke-width="2" opacity="0.7"/>
+            <line x1="25" y1="20" x2="95" y2="20" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+            <line x1="25" y1="60" x2="95" y2="60" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+            <line x1="25" y1="100" x2="95" y2="100" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+            <line x1="25" y1="140" x2="95" y2="140" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+            <line x1="25" y1="180" x2="95" y2="180" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+            <text x="104" y="25" font-size="12" fill="currentColor">5</text>
+            <text x="104" y="65" font-size="12" fill="currentColor">4</text>
+            <text x="104" y="105" font-size="12" fill="currentColor">3</text>
+            <text x="104" y="145" font-size="12" fill="currentColor">2</text>
+            <text x="104" y="185" font-size="12" fill="currentColor">1</text>
+            <line x1="25" y1="100" x2="95" y2="20" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round"/>
+            <text x="60" y="210" text-anchor="middle" font-size="15" font-weight="800" fill="#1d4ed8">阳平 35 ˧˥</text>
+            <text x="60" y="232" text-anchor="middle" font-size="12.5" fill="currentColor">中升调（麻 má）</text>
+          </g>
+
+          <!-- Tone 3: 上声 214 -->
+          <g transform="translate(350,24)">
+            <line x1="95" y1="20" x2="95" y2="180" stroke="currentColor" stroke-width="2" opacity="0.7"/>
+            <line x1="25" y1="20" x2="95" y2="20" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+            <line x1="25" y1="60" x2="95" y2="60" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+            <line x1="25" y1="100" x2="95" y2="100" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+            <line x1="25" y1="140" x2="95" y2="140" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+            <line x1="25" y1="180" x2="95" y2="180" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+            <text x="104" y="25" font-size="12" fill="currentColor">5</text>
+            <text x="104" y="65" font-size="12" fill="currentColor">4</text>
+            <text x="104" y="105" font-size="12" fill="currentColor">3</text>
+            <text x="104" y="145" font-size="12" fill="currentColor">2</text>
+            <text x="104" y="185" font-size="12" fill="currentColor">1</text>
+            <path d="M 25 140 Q 45 180 56 178 Q 75 170 95 60" fill="none" stroke="#047857" stroke-width="5" stroke-linecap="round"/>
+            <text x="60" y="210" text-anchor="middle" font-size="15" font-weight="800" fill="#047857">上声 214 ˨˩˦</text>
+            <text x="60" y="232" text-anchor="middle" font-size="12.5" fill="currentColor">降升调（马 mǎ）</text>
+          </g>
+
+          <!-- Tone 4: 去声 51 -->
+          <g transform="translate(510,24)">
+            <line x1="95" y1="20" x2="95" y2="180" stroke="currentColor" stroke-width="2" opacity="0.7"/>
+            <line x1="25" y1="20" x2="95" y2="20" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+            <line x1="25" y1="60" x2="95" y2="60" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+            <line x1="25" y1="100" x2="95" y2="100" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+            <line x1="25" y1="140" x2="95" y2="140" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+            <line x1="25" y1="180" x2="95" y2="180" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+            <text x="104" y="25" font-size="12" fill="currentColor">5</text>
+            <text x="104" y="65" font-size="12" fill="currentColor">4</text>
+            <text x="104" y="105" font-size="12" fill="currentColor">3</text>
+            <text x="104" y="145" font-size="12" fill="currentColor">2</text>
+            <text x="104" y="185" font-size="12" fill="currentColor">1</text>
+            <line x1="25" y1="20" x2="95" y2="180" stroke="#7c3aed" stroke-width="5" stroke-linecap="round"/>
+            <text x="60" y="210" text-anchor="middle" font-size="15" font-weight="800" fill="#7c3aed">去声 51 ˥˩</text>
+            <text x="60" y="232" text-anchor="middle" font-size="12.5" fill="currentColor">全降调（骂 mà）</text>
+          </g>
+        </svg>
+      </div>
+      <div class="two-col">
+        <div class="info-box">
+          <h3>调值 vs 调类</h3>
+          <ul>
+            <li><strong>调值</strong>：声调的实际音高变化（如 55、35、214、51），属物理/听觉概念。</li>
+            <li><strong>调类</strong>：调值相同字归纳出来的类别（阴平、阳平、上声、去声），属语音系统类别。</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>常见音变提示</h3>
+          <ul>
+            <li><strong>轻声不是独立调类</strong>，而是音节弱化导致的音变现象（调值随前字调类变化）。</li>
+            <li><strong>“一、不”变调</strong>：单念/句末读本调；去声前变阳平；“一”在非去声前变去声。</li>
+            <li><strong>上声变调</strong>：上+上→阳平(35)+上；上+非上→半上(21)+非上。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      © 2026 北艺汉语言2414 · 现代汉语语音图表专区
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('btn-theme');
+      const saved = localStorage.getItem('beiyi2414_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      function apply(mode) {
+        document.documentElement.setAttribute('data-theme', mode);
+        btn.textContent = mode === 'dark' ? '☀️' : '🌙';
+      }
+      apply(saved || (prefersDark ? 'dark' : 'light'));
+      btn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('beiyi2414_theme', next);
+        apply(next);
+      });
+    })();
+  </script>
+</body>
+</html>
