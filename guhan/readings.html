@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文言文精读 · 背水一战 &amp; 阏与之战 · 古代汉语 · 北艺汉语言2414</title>
+  <meta name="description" content="古代汉语新增文言文精读：《背水一战》（史记·淮阴侯列传）与《阏与之战》（史记·廉颇蔺相如列传），含完整原文、详尽字词注释、全文白话译文与古汉语考点梳理。">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta name="theme-color" content="#b91c1c">
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #ffffff;
+      --surface-soft: #faf8f5;
+      --text: #1f242d;
+      --muted: #5d6675;
+      --border: #e5ddd2;
+      --primary: #b91c1c;
+      --primary-soft: #fef2f2;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --gold: #92400e;
+      --gold-soft: #fffbeb;
+      --shadow: 0 8px 24px rgba(31, 36, 45, 0.06);
+      --radius: 16px;
+    }
+    html[data-theme="dark"] {
+      --bg: #11151b;
+      --surface: #191f28;
+      --surface-soft: #212834;
+      --text: #eef2f6;
+      --muted: #9aa5b5;
+      --border: #2a3342;
+      --primary: #f87171;
+      --primary-soft: rgba(248, 113, 113, 0.14);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.14);
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.12);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+    .portal-bar {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 7px 14px;
+      background: var(--surface);
+      border-bottom: 2px solid var(--primary);
+      font-size: 14px;
+    }
+    .portal-bar a {
+      padding: 5px 10px;
+      border-radius: 7px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .portal-bar a.active { color: #fff; background: var(--primary); }
+    .portal-bar .spacer { flex: 1; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+    .container { max-width: 1020px; margin: 0 auto; padding: 22px 18px 60px; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(22px, 3.5vw, 28px); margin-bottom: 6px; }
+    .hero p { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tabs, .modes { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn, .mode-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .mode-btn { font-size: 13px; padding: 6px 12px; }
+    .mode-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    .article-head {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .article-head h2 { font-size: 22px; margin-bottom: 4px; }
+    .article-meta { font-size: 13.5px; color: var(--muted); }
+
+    .para-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .para-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .orig-text {
+      font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", Georgia, serif;
+      font-size: 17.5px;
+      line-height: 2;
+      color: var(--text);
+      text-indent: 2em;
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+    .box {
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+    .notes-box {
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+    }
+    .trans-box {
+      background: var(--blue-soft);
+      border: 1px solid var(--border);
+    }
+    .box-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .notes-box .box-title { color: var(--gold); }
+    .trans-box .box-title { color: var(--blue); }
+    .notes-list {
+      list-style: none;
+      display: grid;
+      gap: 4px;
+    }
+    .notes-list li strong { color: var(--primary); }
+
+    .points-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      margin-top: 18px;
+    }
+    .points-card h3 { font-size: 17px; color: var(--primary); margin-bottom: 10px; }
+    .points-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .pt-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+    }
+    .pt-item strong { display: block; margin-bottom: 4px; color: var(--blue); }
+
+    .hidden { display: none !important; }
+    .mode-orig .notes-box, .mode-orig .trans-box { display: none; }
+    .mode-trans .orig-text, .mode-trans .notes-box { display: none; }
+    .footer { text-align: center; font-size: 13px; color: var(--muted); padding-top: 14px; }
+  </style>
+</head>
+<body>
+  <nav class="portal-bar">
+    <a href="../">← 北艺汉语言2414</a>
+    <a href="./">古代汉语</a>
+    <a href="../xiandai/">现代汉语</a>
+    <a href="../mayuan/">马原</a>
+    <span class="spacer"></span>
+    <a href="./readings.html" class="active">📜 文言文精读</a>
+    <button class="theme-btn" id="btn-theme" title="切换主题">🌙</button>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <h1>📜 古代汉语 · 文言文精读专栏</h1>
+      <p>新增《背水一战》与《阏与之战》两篇《史记》经典战例，提供完整原文、重点字词注释、全文白话翻译与古汉语语法考点梳理（不影响原有题库与导图）。</p>
+      <div class="controls">
+        <div class="tabs">
+          <button class="tab-btn active" data-article="beishui">一、《背水一战》</button>
+          <button class="tab-btn" data-article="yuyu">二、《阏与之战》</button>
+        </div>
+        <div class="modes">
+          <button class="mode-btn active" data-mode="all">对照精读（原文+注释+译文）</button>
+          <button class="mode-btn" data-mode="orig">仅看原文（自测背诵）</button>
+          <button class="mode-btn" data-mode="trans">仅看全文翻译</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 篇一：背水一战 ==================== -->
+    <article id="article-beishui">
+      <div class="article-head">
+        <h2>背水一战（井陉之战）</h2>
+        <div class="article-meta">出处：西汉·司马迁《史记·淮阴侯列传》（节选） · 核心人物：韩信、张耳、陈余、李左车</div>
+      </div>
+
+      <div class="para-card">
+        <span class="para-label">第一段 · 井陉设防与李左车献策</span>
+        <p class="orig-text">汉三年，韩信、张耳以兵数万，欲东下井陉击赵。赵王、成安君陈余闻汉且袭之也，聚兵井陉口，号称二十万。广武君李左车说成安君曰：“闻汉将韩信涉西河，虏魏王，禽夏说，新喋血阏与，今乃辅以张耳，议欲下赵，此乘胜而去国远斗，其锋不可当。臣闻千里馈粮，士有饥色，樵苏后爨，师不宿饱。今井陉之道，车不得方轨，骑不得成列，行数百里，其势粮食必在其后。愿足下假臣奇兵三万人，从间道绝其辎重；足下深沟高垒，坚营勿与战。彼前不得斗，退不得还，吾奇兵绝其后，使野无所掠，不至十日，而两将之头可致于戏下。愿君留意臣之计。否，必为二子所禽矣。”成安君，儒者也，常称义兵不用诈谋奇计，曰：“吾闻兵法十则围之，倍则战。今韩信兵号数万，其实不过数千。能千里而袭我，亦已罢极。今如此避而不击，后有大者，何以加之！则诸侯谓吾怯，而轻来伐我。”不听广武君策，广武君策不用。</p>
+        <div class="box notes-box">
+          <span class="box-title">📌 重点注释</span>
+          <ul class="notes-list">
+            <li><strong>井陉（jǐng xíng）</strong>：今河北井陉县西，太行山八陉之一，地势险要。</li>
+            <li><strong>说（shuì）</strong>：劝说、游说。<strong>禽</strong>：通“擒”，擒获。<strong>喋（dié）血</strong>：踏血，形容杀敌众多。</li>
+            <li><strong>去国远斗</strong>：去，离开；国，都城、国都。<strong>当</strong>：抵挡、抗衡。</li>
+            <li><strong>樵苏后爨（cuàn）</strong>：打柴割草然后生火做饭。樵，打柴；苏，割草；爨，烧火做饭。<strong>师不宿饱</strong>：军队连一顿饱饭都吃不上。</li>
+            <li><strong>方轨</strong>：两车并行。<strong>假</strong>：借给、交给。<strong>间（jiàn）道</strong>：小路、抄近的路。<strong>辎（zī）重</strong>：军用物资、粮草。</li>
+            <li><strong>戏（huī）下</strong>：通“麾下”，大将旗帜之下，用作对主帅的敬称。<strong>罢（pí）极</strong>：通“疲”，疲惫至极。</li>
+          </ul>
+        </div>
+        <div class="box trans-box">
+          <span class="box-title">📖 现代汉语译文</span>
+          汉高祖三年，韩信和张耳率领数万兵马，准备向东穿过井陉攻打赵国。赵王和成安君陈余听说汉军将要袭击赵国，便把军队集结在井陉口，号称二十万大军。广武君李左车劝说成安君道：“听说汉将韩信渡过西河，俘虏了魏王，生擒了夏说，刚刚在阏与血战大胜，如今又辅佐以张耳，商议要攻下赵国，这是乘胜离开国都远道征战，他们的锐气不可抵挡。我听说从千里之外运送粮食，士兵就会面带饥色；现打柴草才生火做饭，军队就吃不上一顿饱饭。如今井陉的道路，战车不能并行，骑兵不能排成队列，行军几百里，按形势粮草必然落在后面。希望您拨给我三万奇兵，从小路截断他们的粮草辎重；您则深挖壕沟、高筑壁垒，坚守营寨不与他们交战。他们向前无法交战，向后无法撤退，我的奇兵截断其后路，使他们在野外一无所掠，不出十天，韩信和张耳两将的首级就可以送到您的麾下。希望您慎重考虑我的计策。否则，必定会被这两个人俘虏。”成安君是个儒生，平时总宣称仁义之师不用诡诈奇谋，说道：“我听说兵法讲，兵力十倍于敌就包围它，两倍于敌就攻打它。如今韩信兵力号称数万，实际不过几千人。长途跋涉千里来袭击我们，也已经疲惫到了极点。现在面对这样的敌人却避而不打，以后遇到更强大的敌人，拿什么来对付！那样诸侯就会说我胆怯，从而轻易来攻打我们。”于是没有听从广武君的计策，广武君的谋略未被采纳。
+        </div>
+      </div>
+
+      <div class="para-card">
+        <span class="para-label">第二段 · 谍报定计与背水列阵</span>
+        <p class="orig-text">韩信使人间视，知其不用，还报，则大喜，乃敢引兵遂下。未至井陉口三十里，止舍。夜半传发，选轻骑二千人，人持一赤帜，从间道萆山而望赵军，诫曰：“赵见我走，必空壁逐我，若疾入赵壁，拔赵帜，立汉赤帜。”令其裨将传飧，曰：“今日破赵会食！”诸将皆莫信，详应曰：“诺。”谓军吏曰：“赵已先据便地为壁，且彼未见吾大将旗鼓，未肯击前行，恐吾至阻险而还。”信乃使万人先行，出，背水陈。赵军望见而大笑。</p>
+        <div class="box notes-box">
+          <span class="box-title">📌 重点注释</span>
+          <ul class="notes-list">
+            <li><strong>间（jiàn）视</strong>：派人暗中侦察。<strong>止舍</strong>：停下来扎营宿营。<strong>传发</strong>：传令出发。</li>
+            <li><strong>萆（bì）山</strong>：隐蔽在山上。萆，遮蔽、隐藏。<strong>走</strong>：古义为逃跑、撤退。<strong>若</strong>：你们。<strong>疾</strong>：迅速。</li>
+            <li><strong>裨（pí）将</strong>：副将。<strong>传飧（sūn）</strong>：传递早点（少量食物先垫饥，待破敌后正式会餐）。</li>
+            <li><strong>详（yáng）应</strong>：通“佯”，假装答应。<strong>便地</strong>：有利地形。<strong>陈（zhèn）</strong>：通“阵”，布阵。</li>
+          </ul>
+        </div>
+        <div class="box trans-box">
+          <span class="box-title">📖 现代汉语译文</span>
+          韩信派人暗中侦察，得知陈余没有采纳李左车的计策，探子回报后，韩信大喜，这才敢率领军队直接向下开进。在距离井陉口还有三十里的地方停下宿营。半夜传令出发，挑选轻骑兵两千人，每人手持一面红旗，从小路隐蔽在山坡上监视赵军，告诫他们说：“赵军见我军撤退，必定会倾巢而出追击我们，你们要迅速冲进赵军营垒，拔掉赵军旗帜，插上汉军红旗。”又命令副将分送简单早点，说：“今天攻破赵军后再正式会餐！”众将领都不相信，假装顺从地回答：“遵命。”韩信又对军吏说：“赵军已经抢先占据有利地形筑起了营垒，况且他们没见到我的大将旗鼓，还不肯攻击我的先头部队，生怕我军到了险阻地带就撤回去。”于是韩信先派一万人作为先头部队出井陉口，背靠大河摆开阵势。赵军远远看见，都哈哈大笑起来。
+        </div>
+      </div>
+
+      <div class="para-card">
+        <span class="para-label">第三段 · 佯败诱敌与奇兵拔帜</span>
+        <p class="orig-text">平旦，信建大将之旗鼓，鼓行出井陉口，赵开壁击之，大战良久。于是信、张耳详弃鼓旗，走水上军。水上军开入之，复疾战。赵果空壁争汉鼓旗，逐韩信、张耳。韩信、张耳已入水上军，军皆殊死战，不可败。信所出奇兵二千骑，共候赵空壁逐利，则驰入赵壁，皆拔赵旗，立汉赤帜二千。赵军已不胜，不能得信等，欲还归壁，壁皆汉赤帜，而大惊，以为汉皆已得赵王将矣，兵遂乱，遁走，赵将虽斩之，不能禁也。于是汉兵夹击，大破虏赵军，斩成安君泜水上，禽赵王歇。</p>
+        <div class="box notes-box">
+          <span class="box-title">📌 重点注释</span>
+          <ul class="notes-list">
+            <li><strong>平旦</strong>：天刚亮时。<strong>建</strong>：树立。<strong>鼓行</strong>：击鼓前进（名词作状语）。</li>
+            <li><strong>走水上军</strong>：逃奔河边的部队。<strong>开入之</strong>：打开营门放他们进去（使动用法）。</li>
+            <li><strong>殊死战</strong>：拼死作战（殊，断绝，决一死战）。<strong>候</strong>：等待、伺机。</li>
+            <li><strong>遁（dùn）走</strong>：逃跑。<strong>泜（zhī）水</strong>：河名，在今河北元氏县一带。</li>
+          </ul>
+        </div>
+        <div class="box trans-box">
+          <span class="box-title">📖 现代汉语译文</span>
+          天刚亮，韩信竖起大将的旗帜和战鼓，擂鼓开出井陉口。赵军打开营门出击，双方激战了很久。这时韩信和张耳假装抛弃战鼓和旗帜，向河边阵地逃跑。河边阵地的汉军打开营垒把他们放进去，接着又猛烈拼杀。赵军果然倾巢而出，争抢汉军的战鼓旗帜，追击韩信和张耳。韩信、张耳退入河边阵地后，士兵们都拼死血战，赵军无法攻破。韩信事先派出的两千轻骑奇兵，等到赵军倾巢而出追逐战利品时，立刻飞马冲进赵军大营，把赵军旗帜全部拔掉，插上了两千面汉军红旗。赵军已经不能取胜，也捉不到韩信等人，打算退回营垒，却见营垒里插满了汉军红旗，顿时大惊失色，以为汉军已经全部俘虏了赵王和将领，军队于是大乱，纷纷逃跑，赵军将领即使斩杀逃兵，也无法制止。这时汉军前后夹击，彻底击溃并俘虏了赵军，在泜水岸边斩杀了成安君陈余，生擒了赵王歇。
+        </div>
+      </div>
+
+      <div class="para-card">
+        <span class="para-label">第四段 · 战后论兵与置之死地而后生</span>
+        <p class="orig-text">诸将效首虏，休，毕贺，因问信曰：“兵法右倍山陵，前左水泽，今者将军令臣等反背水陈，曰破赵会食，臣等不服。然竟以胜，此何术也？”信曰：“此在兵法，顾诸君不察耳。兵法不曰‘陷之死地而后生，置之亡地而后存’？且信非得素拊循士大夫也，此所谓‘驱市人而战之’，其势非置之死地，使人人自为战；今予之生地，皆走，宁尚可得而用之乎！”诸将皆服曰：“善。非臣所及也。”</p>
+        <div class="box notes-box">
+          <span class="box-title">📌 重点注释</span>
+          <ul class="notes-list">
+            <li><strong>效首虏</strong>：呈献斩获的敌人首级和俘虏。效，献上。<strong>右倍山陵</strong>：倍，通“背”，背靠。</li>
+            <li><strong>竟以胜</strong>：竟，最终。<strong>顾</strong>：只是、不过。</li>
+            <li><strong>素拊（fǔ）循</strong>：平素安抚慰劳、训练有素。拊循，安抚。<strong>市人</strong>：街市上的普通百姓（喻指未经久练的新兵）。</li>
+            <li><strong>宁（nìng）</strong>：难道，表反问。<strong>非臣所及</strong>：不是我们所能企及的。</li>
+          </ul>
+        </div>
+        <div class="box trans-box">
+          <span class="box-title">📖 现代汉语译文</span>
+          众将领呈献斩获的首级和俘虏，整休完毕，全都向韩信祝贺，趁机问韩信说：“兵法上说布阵应当右面和背后靠着山陵，前面和左面临近水泽；今天将军却命令我们反过来背水列阵，还说攻破赵军后再会餐，我们当时心里都不服气。然而最终却凭此取胜，这是什么战术呢？”韩信说：“这其实就在兵法里，只是各位没有仔细领会罢了。兵法不是说‘把军队陷于死地然后才能求生，置于绝境然后才能保存’吗？况且我并不是一向训练安抚过这些将士，这就是所说的‘赶着街市上的百姓去打仗’，按照这种形势，若不把他们置于死地，使人人为自己拼命作战；如果给他们留有活路，大家就都会逃跑，难道还能指望他们为我所用吗！”众将领都心悦诚服地说：“太高明了，实在不是我们所能比得上的。”
+        </div>
+      </div>
+
+      <div class="points-card">
+        <h3>🎯 《背水一战》古汉语高频考点</h3>
+        <div class="points-grid">
+          <div class="pt-item"><strong>通假字</strong>禽（擒）、戏（麾）、罢（疲）、详（佯）、陈（阵）、倍（背）</div>
+          <div class="pt-item"><strong>古今异义</strong>走（逃跑）、去（离开）、国（国都）、假（借给）、顾（只是）、其实（它实际上）</div>
+          <div class="pt-item"><strong>词类活用与特殊句式</strong>“鼓行”（名作状）、“开入之”（使动）、“必为二子所禽矣”（为……所……被动句）、“何以加之”（宾语前置）</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== 篇二：阏与之战 ==================== -->
+    <article id="article-yuyu" class="hidden">
+      <div class="article-head">
+        <h2>阏与之战（阏与：yù yǔ）</h2>
+        <div class="article-meta">出处：西汉·司马迁《史记·廉颇蔺相如列传》（节选） · 核心人物：赵奢、赵惠文王、廉颇、许历</div>
+      </div>
+
+      <div class="para-card">
+        <span class="para-label">第一段 · 秦围阏与与狭路相逢勇者胜</span>
+        <p class="orig-text">秦伐韩，军于阏与。王召廉颇而问曰：“可救不？”对曰：“道远险狭，难救。”又召乐乘而问焉，乐乘对如廉颇言。又召问赵奢，奢对曰：“其道远险狭，譬之犹两鼠斗于穴中，将勇者胜。”王乃令赵奢将，救之。</p>
+        <div class="box notes-box">
+          <span class="box-title">📌 重点注释</span>
+          <ul class="notes-list">
+            <li><strong>军于阏与（yù yǔ）</strong>：军，名词作动词，驻军、驻扎。阏与，战国韩国（一说赵国）城邑，在今山西和顺县西北。</li>
+            <li><strong>可救不（fǒu）</strong>：不，通“否”，句末疑问词。</li>
+            <li><strong>乐乘（yuè shèng）</strong>：赵国名将。<strong>将（jiàng）</strong>：名词作动词，率军、担任主将。</li>
+            <li><strong>譬之犹两鼠斗于穴中，将勇者胜</strong>：成语“狭路相逢勇者胜”的源头。</li>
+          </ul>
+        </div>
+        <div class="box trans-box">
+          <span class="box-title">📖 现代汉语译文</span>
+          秦国攻打韩国，军队驻扎在阏与。赵惠文王召见廉颇问道：“可以去救援吗？”廉颇回答说：“路途遥远，地势险峻狭窄，难以救援。”赵王又召见乐乘询问，乐乘的回答和廉颇说的一样。赵王又召见赵奢询问，赵奢回答说：“那里路途遥远又险峻狭窄，打个比方，就像两只老鼠在洞穴里搏斗，将领勇敢的一方获胜。”赵王于是任命赵奢为主将，率兵前去救援。
+        </div>
+      </div>
+
+      <div class="para-card">
+        <span class="para-label">第二段 · 驻军示弱与善待秦间</span>
+        <p class="orig-text">兵去邯郸三十里，而令军中曰：“有以军事谏者死。”秦军军武安西，秦军鼓噪勒兵，武安屋瓦尽振。军中候有一人言急救武安，赵奢立斩之。坚壁，留二十八日不行，复益增垒。秦间来入，赵奢善食而遣之。间以报秦将，秦将大喜曰：“夫去国三十里而军不行，乃增垒，阏与非赵地也。”</p>
+        <div class="box notes-box">
+          <span class="box-title">📌 重点注释</span>
+          <ul class="notes-list">
+            <li><strong>去</strong>：距离。<strong>谏</strong>：进言、劝谏。<strong>武安</strong>：赵邑，今河北武安市西南。</li>
+            <li><strong>鼓噪勒兵</strong>：擂鼓呐喊、整顿军队（虚张声势）。<strong>振</strong>：通“震”，震动。</li>
+            <li><strong>军中候</strong>：军中负责侦察敌情的侦察兵。<strong>益增垒</strong>：更加增修营垒。益，更加。</li>
+            <li><strong>秦间（jiàn）</strong>：秦国间谍。<strong>善食（sì）而遣之</strong>：用丰盛的酒食款待并放他回去。食，动词，给……吃。</li>
+          </ul>
+        </div>
+        <div class="box trans-box">
+          <span class="box-title">📖 现代汉语译文</span>
+          赵军离开邯郸刚走了三十里，赵奢就在军中下令说：“有拿军事问题进谏的处死。”秦军驻扎在武安西边，击鼓呐喊、整顿兵马，连武安城里的屋瓦都被震动了。赵军中有一名侦察兵建议火速救援武安，赵奢立刻将他斩首。随后赵军加固营垒，停留了二十八天按兵不动，反而更加增筑防御工事。秦国的间谍潜入赵营，赵奢用好酒好菜款待他，然后放他回去。间谍回去把情况报告给秦将，秦将大喜过望地说：“离开国都才三十里军队就不前进了，竟然还在加筑营垒，阏与不再是赵国的土地了！”
+        </div>
+      </div>
+
+      <div class="para-card">
+        <span class="para-label">第三段 · 卷甲急行与抢占北山</span>
+        <p class="orig-text">赵奢既已遣秦间，乃卷甲而趋之，二日一夜至，令善射者去阏与五十里而军。军垒成，秦人闻之，悉甲而至。军士许历请以军事谏。赵奢曰：“内之。”许历曰：“秦人不意赵师至此，其来气盛，将军必厚集其阵以待之。不然，必败。”赵奢曰：“请受令。”许历曰：“请就鈇质之诛。”赵奢曰：“胥后令邯郸。”许历复请谏，曰：“先据北山上者胜，后至者败。”赵奢许诺，即发万人趋之。秦兵后至，争山不得上，赵奢纵兵击之，大破秦军。秦军解而走，遂解阏与之围而归。</p>
+        <div class="box notes-box">
+          <span class="box-title">📌 重点注释</span>
+          <ul class="notes-list">
+            <li><strong>卷甲而趋之</strong>：脱下并卷起铠甲，轻装急行军。趋，快走、疾行。</li>
+            <li><strong>悉甲</strong>：调动全部精锐部队。<strong>内（nà）之</strong>：通“纳”，让他进来。</li>
+            <li><strong>不意</strong>：没有料到。<strong>厚集其阵</strong>：集中兵力，把阵势布置得严密厚实。</li>
+            <li><strong>鈇质（fū zhì）</strong>：古代腰斩的刑具（鈇为铡刀，质为砧板）。<strong>胥（xū）后令邯郸</strong>：等回到邯郸再听候发落（胥，等待）。</li>
+            <li><strong>纵兵</strong>：放开军队、指挥大军猛攻。<strong>解而走</strong>：崩溃逃跑。</li>
+          </ul>
+        </div>
+        <div class="box trans-box">
+          <span class="box-title">📖 现代汉语译文</span>
+          赵奢打发走秦国间谍后，立刻命令全军卷起铠甲轻装急行军，两天一夜就赶到了前线，命令擅长射箭的部队在距离阏与五十里的地方扎营。营垒刚筑好，秦军得到消息，立即倾巢出动赶来迎战。赵军士兵许历请求就军事问题进谏。赵奢说：“让他进来。”许历说：“秦军没有料到赵军能迅速赶到这里，他们气势汹汹而来，将军一定要集中兵力、严密布阵来迎击他们。否则，必定会失败。”赵奢说：“我愿意接受你的建议。”许历说：“我请求按军令接受腰斩的刑罚。”赵奢说：“等回到邯郸再听候发落吧。”许历再次请求进谏，说道：“先占据北山制高点的一方就能取胜，后到的一方就会失败。”赵奢答应了他，立即派出一万人抢占北山。秦军后到，争夺北山却攻不上去，赵奢趁机指挥大军猛烈反击，把秦军打得大败。秦军溃散逃跑，赵奢于是解除了阏与之围，凯旋而归。
+        </div>
+      </div>
+
+      <div class="para-card">
+        <span class="para-label">第四段 · 论功行赏</span>
+        <p class="orig-text">赵惠文王赐奢号为马服君，以许历为国尉。赵奢于是与廉颇、蔺相如同位。</p>
+        <div class="box notes-box">
+          <span class="box-title">📌 重点注释</span>
+          <ul class="notes-list">
+            <li><strong>马服君</strong>：赵奢的封号（后世“马”姓重要渊源之一）。</li>
+            <li><strong>国尉</strong>：战国时期掌管军事的高级武官。<strong>同位</strong>：地位相等。</li>
+          </ul>
+        </div>
+        <div class="box trans-box">
+          <span class="box-title">📖 现代汉语译文</span>
+          赵惠文王赐给赵奢“马服君”的封号，任命许历为国尉。赵奢从此与廉颇、蔺相如处于同等的尊贵地位。
+        </div>
+      </div>
+
+      <div class="points-card">
+        <h3>🎯 《阏与之战》古汉语高频考点</h3>
+        <div class="points-grid">
+          <div class="pt-item"><strong>通假字</strong>不（否）、振（震）、内（纳）</div>
+          <div class="pt-item"><strong>词类活用</strong>“军于阏与”“军武安西”（军：名作动，驻军）、“令赵奢将”（将：名作动，率领）、“善食而遣之”（食 sì：名作动，给……吃）</div>
+          <div class="pt-item"><strong>古今异义与句式</strong>去（距离）、趋（疾行）、走（逃跑）、不意（未料到）；“斗于穴中”（介宾短语后置/状语后置）</div>
+        </div>
+      </div>
+    </article>
+
+    <div class="footer">
+      © 2026 北艺汉语言2414 · 古代汉语经典文言文精读
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      // Theme
+      const btn = document.getElementById('btn-theme');
+      const saved = localStorage.getItem('beiyi2414_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      function apply(mode) {
+        document.documentElement.setAttribute('data-theme', mode);
+        btn.textContent = mode === 'dark' ? '☀️' : '🌙';
+      }
+      apply(saved || (prefersDark ? 'dark' : 'light'));
+      btn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('beiyi2414_theme', next);
+        apply(next);
+      });
+
+      // Switch article
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          const id = b.dataset.article;
+          document.getElementById('article-beishui').classList.toggle('hidden', id !== 'beishui');
+          document.getElementById('article-yuyu').classList.toggle('hidden', id !== 'yuyu');
+        });
+      });
+
+      // Switch reading mode
+      document.querySelectorAll('.mode-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('.mode-btn').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          const m = b.dataset.mode;
+          document.body.classList.remove('mode-orig', 'mode-trans');
+          if (m === 'orig') document.body.classList.add('mode-orig');
+          if (m === 'trans') document.body.classList.add('mode-trans');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
